@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLS Plus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23e7a15a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <p class="eyebrow">MLS Plus</p>
+        <h1>Bend a photo with pins</h1>
+        <p class="lede">Click to drop a pin, then drag it. The rest of the picture follows.</p>
+      </header>
+      <label class="open">
+        Choose a photo
+        <input id="file" type="file" accept="image/*">
+      </label>
+      <p id="file-label" class="muted">Loading the sample photo</p>
+
+      <section>
+        <h2>How it moves</h2>
+        <div class="modes" id="warps"></div>
+        <p id="warp-help" class="hint"></p>
+      </section>
+
+      <section id="pin-section" hidden>
+        <div class="row">
+          <button id="rest" type="button">Undo drags</button>
+          <button id="clear" type="button">Remove pins</button>
+        </div>
+        <ul id="handles"></ul>
+      </section>
+
+      <details id="tune">
+        <summary>Adjust the feel</summary>
+        <p class="muted">Leave this closed for the usual smooth bend. Open it when a pin should reach differently.</p>
+        <label class="field">
+          <span class="field-name">A pin's reach</span>
+          <select id="metric"></select>
+        </label>
+        <p id="metric-help" class="muted"></p>
+        <label class="field">
+          <span class="field-name">Fade</span>
+          <span id="alpha-value">Natural</span>
+          <input id="alpha" type="range" min="0.5" max="2" step="0.05" value="1">
+        </label>
+        <p class="muted">Left spreads a pin across the photo. Right keeps the bend close to the pin.</p>
+        <label class="field" id="lambda-field" hidden>
+          <span class="field-name">Around the center</span>
+          <span id="lambda-value">Radius</span>
+          <input id="lambda" type="range" min="0" max="1" step="0.01" value="0">
+        </label>
+        <p id="lambda-note" class="muted" hidden>How much spinning around the middle counts, next to distance from it.</p>
+        <label class="field" id="disk-field" hidden>
+          <span class="field-name">Edge stretch</span>
+          <span id="disk-value">Balanced</span>
+          <input id="disk" type="range" min="0.4" max="6" step="0.05" value="2.5">
+        </label>
+        <label class="check"><input id="ripple" type="checkbox"> Add a wave to the fade</label>
+        <label class="check"><input id="placing" type="checkbox" checked> Click empty space to add a pin</label>
+        <label class="check"><input id="original" type="checkbox"> Show the photo before any drags</label>
+        <label class="field">
+          <span class="field-name">Preview detail</span>
+          <span id="step-value">Medium</span>
+          <input id="step" type="range" min="6" max="40" step="1" value="12">
+        </label>
+        <p class="muted">Finer on the left follows a drag more closely. Coarser stays quick.</p>
+        <button id="bake" type="button">Bake this shape</button>
+        <p class="muted">Replaces the photo with the current bend. The pins stay where they are.</p>
+      </details>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-bar">
+        <p id="status" class="status" role="status">Click the photo to drop a pin.</p>
+        <button id="save" type="button" class="primary" disabled>Save PNG</button>
+      </div>
+      <div class="frame">
+        <canvas id="view" width="800" height="800"></canvas>
+        <canvas id="overlay" width="800" height="800"></canvas>
+        <div id="coach" class="coach">
+          <strong id="coach-title">Click the photo</strong>
+          <span id="coach-body">The first pins teach the picture how to bend.</span>
+        </div>
+      </div>
+      <p class="keys">Backspace removes the last pin.</p>
+    </main>
+  </div>
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>
